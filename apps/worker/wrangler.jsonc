@@ -8,8 +8,7 @@
     {
       "binding": "DB",
       "database_name": "zed-feedback",
-      // Run `pnpm wrangler d1 create zed-feedback` and paste the id here.
-      "database_id": "REPLACE_ME",
+      "database_id": "f362722a-21b7-433c-ba53-bd1b5e4af175",
       "migrations_dir": "migrations"
     }
   ],
@@ -22,9 +21,15 @@
     }
   ],
   "vars": {
-    // project name → the sites allowed to send feedback for it
+    // project name → the sites allowed to send feedback for it.
+    // Local origins are harmless here: the check only stops other sites' browsers, not curl.
     "PROJECTS": {
-      "example": ["http://localhost:4321", "http://localhost:5173", "http://localhost:8787"]
+      "example": ["http://localhost:4321", "http://localhost:5173", "http://localhost:8787"],
+      "rapid-reports": [
+        "https://rapid-reports.zander.wtf",
+        "https://rapid-reports.localhost",
+        "http://localhost:3450"
+      ]
     },
     // Cloudflare Access: your team name (<team>.cloudflareaccess.com) and the app's AUD tag
     "ACCESS_TEAM": "",

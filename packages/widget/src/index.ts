@@ -108,7 +108,7 @@ export class ZedFeedback extends Base {
     const anchor = `--${id}`
     const label = this.getAttribute('label') ?? 'Send feedback'
     const input = (extra: string) =>
-      this.#cls('input-class', `zui-${extra}`, `zed-feedback-${extra}`)
+      this.#cls(`${extra}-class`, `zui-${extra}`, `zed-feedback-${extra}`)
 
     this.innerHTML = `
       <button type="button" popovertarget="${id}">${ICON}</button>

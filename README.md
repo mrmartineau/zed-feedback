@@ -30,7 +30,7 @@ pnpm add @mrmartineau/zed-feedback
 | `user-email`, `user-name` | Set these for signed-in users. Without `user-email`, the form shows optional name and email fields. |
 | `label` | Button label for screen readers. Default: "Send feedback". |
 | `prompt` | Text above the message box. Default: the `label`. |
-| `button-class`, `popover-class`, `input-class`, `submit-class` | Replace the ZUI classes on that part. Use these on sites without ZUI. |
+| `button-class`, `popover-class`, `textarea-class`, `input-class`, `submit-class` | Replace the ZUI classes on that part. Use these on sites without ZUI. |
 
 It also sends: the page URL, the referrer, the last 5 pages in the tab, the user agent, screen and window size, language and time zone. The Worker adds the country.
 
