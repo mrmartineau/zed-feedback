@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>zed-feedback demo</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mrmartineau/zui@1/dist/css/zui.min.css">
+  <script type="module" src="./dist/index.mjs"></script>
+</head>
+<body style="padding: 2rem">
+  <h1>zed-feedback demo</h1>
+  <p>Run <code>pnpm dev:worker</code>, then <code>pnpm --filter @mrmartineau/zed-feedback demo</code>.</p>
+
+  <p>Inline, anonymous (shows name + email fields):</p>
+  <zed-feedback position="inline" project="example" endpoint="http://localhost:8787"></zed-feedback>
+
+  <!-- Fixed in the corner, signed in -->
+  <zed-feedback project="example" endpoint="http://localhost:8787"
+    user-email="test@example.com" user-name="Test User"></zed-feedback>
+</body>
+</html>

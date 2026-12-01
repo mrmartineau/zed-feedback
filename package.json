@@ -1,0 +1,12 @@
+{
+  "name": "zed-feedback-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "dev:worker": "pnpm --filter worker dev",
+    "deploy": "pnpm --filter worker deploy"
+  },
+  "packageManager": "pnpm@12.18.0"
+}

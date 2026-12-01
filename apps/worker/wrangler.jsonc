@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zed-feedback",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "zed-feedback",
+      // Run `pnpm wrangler d1 create zed-feedback` and paste the id here.
+      "database_id": "REPLACE_ME",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "1001",
+      // 10 feedback posts per minute per IP
+      "simple": { "limit": 10, "period": 60 }
+    }
+  ],
+  "vars": {
+    // project name → the sites allowed to send feedback for it
+    "PROJECTS": {
+      "example": ["http://localhost:4321", "http://localhost:5173", "http://localhost:8787"]
+    },
+    // Cloudflare Access: your team name (<team>.cloudflareaccess.com) and the app's AUD tag
+    "ACCESS_TEAM": "",
+    "ACCESS_AUD": ""
+  }
+}
