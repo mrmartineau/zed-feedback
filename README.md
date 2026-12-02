@@ -75,14 +75,43 @@ pnpm wrangler d1 create zed-feedback   # paste the id into wrangler.jsonc
 ```
 
 1. In `wrangler.jsonc`, add each project to `PROJECTS` with the sites that may send feedback for it.
-2. Deploy: `pnpm deploy` (runs the D1 migrations, then deploys).
-3. Lock the dashboard with Cloudflare Access:
-   - Zero Trust → Access → Applications → Add → Self-hosted.
-   - Domain: the Worker's domain, path empty (the whole site). Policy: allow your email.
-   - Add a second self-hosted application for the path `api/feedback` with a **Bypass** policy (Include: Everyone), so sites can still send feedback.
-   - Copy the app's **AUD tag** into `ACCESS_AUD`, and your team name into `ACCESS_TEAM`. Deploy again.
+2. In `wrangler.jsonc`, set `routes` to a custom domain on a zone in your Cloudflare account (here `feedback.zander.wtf`). Access path rules need a real zone, and `workers.dev` is not one.
+3. Deploy: `pnpm deploy` (runs the D1 migrations, then deploys).
+4. Do the two Access steps below. Then deploy again.
 
-The Worker also checks the Access token itself. If `ACCESS_TEAM` or `ACCESS_AUD` is empty, the dashboard stays locked.
+### Access app 1: lock the whole site
+
+1. Zero Trust → **Access controls** → **Applications** → **Create new application** → **Self-hosted and private**.
+2. **Add public hostname**: Subdomain `feedback`, Domain `zander.wtf`, Path empty.
+3. **Access policies**: create a policy. Action **Allow**, Include → **Emails** → your email.
+4. **Create**.
+5. Put your team name (the `<team>` in `<team>.cloudflareaccess.com`) in `ACCESS_TEAM`, and the app's **Application Audience (AUD) Tag** (on the app's **Overview** tab) in `ACCESS_AUD`.
+
+These two values are not secrets. Both show in the public login redirect. It is safe to commit them. The Worker checks the signature on the Access token, and only Cloudflare can make that signature.
+
+### Access app 2: open the feedback API
+
+Sites must post feedback without a login. A second app for only that path does this. Cloudflare uses the app with the most specific path.
+
+1. Zero Trust → **Access controls** → **Applications** → **Create new application** → **Self-hosted and private**.
+2. **Application name**: `zed-feedback API`.
+3. **Add public hostname**: Subdomain `feedback`, Domain `zander.wtf`, Path `api/feedback`.
+4. **Access policies** → **Create new policy**:
+   - Policy name: `Everyone`
+   - Action: **Bypass**
+   - Include: Selector **Everyone**
+5. Save the policy, select it for the app, then **Create**.
+
+Check it. This must print `204` and an `access-control-allow-origin` line, not a `302` or `400`:
+
+```sh
+curl -si -X OPTIONS https://feedback.zander.wtf/api/feedback \
+  -H 'origin: https://rapid-reports.zander.wtf' | grep -iE '^HTTP|allow-origin'
+```
+
+Bypass turns off Access for that path only. The API keeps its own guards: the project and site list, the rate limit, and the length checks.
+
+The dashboard is at `https://feedback.zander.wtf/`. The Worker also checks the Access token itself. If `ACCESS_TEAM` or `ACCESS_AUD` is empty or wrong, the dashboard stays locked.
 
 ## Develop
 

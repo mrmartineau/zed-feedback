@@ -4,6 +4,9 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-11-01",
   "observability": { "enabled": true },
+  // Public API host. The dashboard stays on workers.dev, behind Cloudflare Access.
+  "routes": [{ "pattern": "feedback.zander.wtf", "custom_domain": true }],
+  "workers_dev": true,
   "d1_databases": [
     {
       "binding": "DB",
@@ -29,10 +32,15 @@
         "https://rapid-reports.zander.wtf",
         "https://rapid-reports.localhost",
         "http://localhost:3450"
+      ],
+      "buildsheet": [
+        "https://buildsheet.zander.wtf",
+        "https://buildsheet.localhost"
       ]
     },
-    // Cloudflare Access: your team name (<team>.cloudflareaccess.com) and the app's AUD tag
-    "ACCESS_TEAM": "",
-    "ACCESS_AUD": ""
+    // Cloudflare Access: your team name (<team>.cloudflareaccess.com) and the app's AUD tag.
+    // Not secrets: both show in the public login redirect. The token signature is what protects the dashboard.
+    "ACCESS_TEAM": "zeddemm",
+    "ACCESS_AUD": "3d1e4891c9330f37d6b4487b0dd87e72ca592e7f6c2e9e89b9df12300f45c5ae"
   }
 }
